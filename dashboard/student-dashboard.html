@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-role="student">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Access Portal</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="account-name">Signed in as <strong id="account-name">student</strong></span>
+      <button class="logout-button" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="page-heading">
+      <p class="eyebrow">Student workspace</p>
+      <h1>Student Dashboard</h1>
+      <p>Your workspace for your student account and role-based access.</p>
+    </div>
+    <section class="welcome-card" aria-labelledby="welcome-heading">
+      <div class="welcome-copy">
+        <p class="eyebrow">Student access</p>
+        <h2 id="welcome-heading">Welcome back, <span id="welcome-name">Student</span></h2>
+        <p>You’re signed in with student access.</p>
+      </div>
+      <span class="welcome-icon" aria-hidden="true">✦</span>
+    </section>
+    <h2 class="section-title">Your workspace</h2>
+    <section class="info-grid" aria-label="Workspace information">
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">◈</span>
+        <h3>Student role</h3>
+        <p>Your account has access to the student dashboard.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">✓</span>
+        <h3>Session active</h3>
+        <p>You are signed in and can use this workspace.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">⌂</span>
+        <h3>Access Portal</h3>
+        <p>Your role determines which dashboard you can access.</p>
+      </article>
+    </section>
+    <p class="footer-note">Role-Based Access Control · Student workspace</p>
+  </main>
+  <script src="../js/auth.js"></script>
+  <script>
+    const hasAccess = requireRole("student");
+    if (hasAccess) {
+      const username = getSession().username;
+      document.getElementById("account-name").textContent = username;
+      document.getElementById("welcome-name").textContent =
+        username.charAt(0).toUpperCase() + username.slice(1);
+    }
+    document.getElementById("logout").addEventListener("click", logout);
+  </script>
+</body>
+</html>

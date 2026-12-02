@@ -3,26 +3,317 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+  <title>Role-Based Access Login</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(ellipse at 12% 15%, rgb(91 117 255 / 12%), transparent 34%),
+        radial-gradient(ellipse at 88% 85%, rgb(28 187 166 / 10%), transparent 34%),
+        #f3f6fb;
+    }
+
+    .login-layout {
+      width: min(100%, 960px);
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid #e8ecf3;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 28px 80px rgb(28 42 73 / 12%);
+    }
+
+    .welcome-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 42px;
+      color: #fff;
+      background: linear-gradient(145deg, #253b8f 0%, #405bd4 54%, #6578ed 100%);
+    }
+
+    .welcome-panel::before,
+    .welcome-panel::after {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .welcome-panel::before {
+      right: -120px;
+      bottom: 22px;
+      box-shadow: 0 0 0 34px rgb(255 255 255 / 5%), 0 0 0 70px rgb(255 255 255 / 4%);
+    }
+
+    .welcome-panel::after {
+      top: -190px;
+      left: -150px;
+      width: 330px;
+      height: 330px;
+      border-color: rgb(255 255 255 / 9%);
+    }
+
+    .brand,
+    .welcome-copy,
+    .panel-note {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-radius: 12px;
+      background: rgb(255 255 255 / 14%);
+      font-size: 18px;
+    }
+
+    .welcome-copy {
+      max-width: 370px;
+      margin-top: 40px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #cbd4ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .welcome-copy h1 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .welcome-copy p:last-child {
+      max-width: 320px;
+      margin: 20px 0 0;
+      color: #dce2ff;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .panel-note {
+      margin: 0;
+      color: #dce2ff;
+      font-size: 12px;
+    }
+
+    .form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 54px clamp(28px, 6vw, 68px);
+    }
+
+    .form-content {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .form-content h2 {
+      margin: 0;
+      color: #172033;
+      font-size: 29px;
+      letter-spacing: -0.035em;
+    }
+
+    .form-intro {
+      margin: 10px 0 32px;
+      color: #788196;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .field {
+      display: block;
+      margin-bottom: 20px;
+      color: #30394d;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin-top: 9px;
+      padding: 0 14px;
+      border: 1px solid #dfe4ee;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcfe;
+      color: #172033;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .field input::placeholder {
+      color: #a4acba;
+    }
+
+    .field input:focus {
+      border-color: #536be0;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgb(83 107 224 / 12%);
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 6px;
+      border: 0;
+      border-radius: 10px;
+      background: #405bd4;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      background: #334dc0;
+      box-shadow: 0 8px 18px rgb(64 91 212 / 24%);
+    }
+
+    .submit-button:focus-visible {
+      outline: 3px solid #aebaff;
+      outline-offset: 3px;
+    }
+
+    #message {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: #c13d4b;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 16px;
+      }
+
+      .login-layout {
+        max-width: 460px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+      }
+
+      .welcome-panel {
+        min-height: 230px;
+        padding: 26px 28px;
+      }
+
+      .welcome-copy {
+        margin-top: 28px;
+      }
+
+      .welcome-copy h1 {
+        font-size: 36px;
+      }
+
+      .welcome-copy p:last-child,
+      .panel-note {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 34px 28px 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Login</h1>
-  <form id="login-form">
-    <p>
-      <label>
-        Username
-        <input id="username" name="username" autocomplete="username" required>
-      </label>
-    </p>
-    <p>
-      <label>
-        Password
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </label>
-    </p>
-    <button type="submit">Login</button>
-  </form>
-  <p id="message" role="status"></p>
+  <main class="login-layout">
+    <section class="welcome-panel" aria-label="Welcome">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Access Portal</span>
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow">Role-based access</p>
+        <h1>Welcome<br>back.</h1>
+        <p>Sign in to continue to your personalized workspace.</p>
+      </div>
+      <p class="panel-note">A simpler way to access what matters.</p>
+    </section>
+
+    <section class="form-panel" aria-labelledby="login-heading">
+      <div class="form-content">
+        <h2 id="login-heading">Sign in</h2>
+        <p class="form-intro">Enter your account details to continue.</p>
+        <form id="login-form">
+          <label class="field" for="username">
+            Username
+            <input id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+          </label>
+          <label class="field" for="password">
+            Password
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </label>
+          <button class="submit-button" type="submit">Sign in</button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
   <script src="js/auth.js"></script>
   <script>
     const savedSession = getSession();
@@ -31,10 +322,9 @@
     }
 
     function openDashboard(role) {
-      if (role === "admin") {
-        window.location.href = "dashboard/admin-dashboard.html";
-      } else {
-        window.location.href = "dashboard/staff-dashboard.html";
+      const path = getDashboardPath(role);
+      if (path) {
+        window.location.href = path;
       }
     }
 

@@ -4,14 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
 </head>
-<body>
-  <p>Role: admin</p>
-  <h1>Welcome to the Admin Dashboard</h1>
-  <button id="logout" type="button">Logout</button>
+<body data-role="admin">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Access Portal</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="account-name">Signed in as <strong id="account-name">admin</strong></span>
+      <button class="logout-button" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="page-heading">
+      <p class="eyebrow">Admin workspace</p>
+      <h1>Admin Dashboard</h1>
+      <p>Manage your workspace and keep an overview of your portal.</p>
+    </div>
+    <section class="welcome-card" aria-labelledby="welcome-heading">
+      <div class="welcome-copy">
+        <p class="eyebrow">Administrator access</p>
+        <h2 id="welcome-heading">Welcome back, <span id="welcome-name">Admin</span></h2>
+        <p>You’re signed in with administrator access.</p>
+      </div>
+      <span class="welcome-icon" aria-hidden="true">✦</span>
+    </section>
+    <h2 class="section-title">Your workspace</h2>
+    <section class="info-grid" aria-label="Workspace information">
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">◈</span>
+        <h3>Administrator role</h3>
+        <p>Your account has access to the administrator dashboard.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">✓</span>
+        <h3>Session active</h3>
+        <p>You are signed in and can use this workspace.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon" aria-hidden="true">⌂</span>
+        <h3>Access Portal</h3>
+        <p>Your role determines which dashboard you can access.</p>
+      </article>
+    </section>
+    <p class="footer-note">Role-Based Access Control · Administrator workspace</p>
+  </main>
   <script src="../js/auth.js"></script>
   <script>
-    requireRole("admin");
+    const hasAccess = requireRole("admin");
+    if (hasAccess) {
+      const username = getSession().username;
+      document.getElementById("account-name").textContent = username;
+      document.getElementById("welcome-name").textContent =
+        username.charAt(0).toUpperCase() + username.slice(1);
+    }
     document.getElementById("logout").addEventListener("click", logout);
   </script>
 </body>
